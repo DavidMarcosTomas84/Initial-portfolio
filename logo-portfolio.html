@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Marcos Tomas — Logo Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080808;
+    --bg2: #111;
+    --bg3: #161616;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0f0f0;
+    --muted: #666;
+    --accent: #378ADD;
+    --accent2: #a78bfa;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s, background 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(55,138,221,0.4);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease;
+    transform: translate(-50%, -50%);
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    font-size: 13px;
+    padding: 8px 20px;
+    border: 1px solid rgba(55,138,221,0.4);
+    border-radius: 999px;
+    color: var(--accent) !important;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: rgba(55,138,221,0.1) !important;
+    border-color: var(--accent) !important;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(55,138,221,0.08) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(167,139,250,0.06) 0%, transparent 70%);
+    bottom: 0; left: 200px;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.1s forwards;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1.hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 7vw, 92px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.25s forwards;
+  }
+
+  h1.hero-title .outline {
+    -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+    color: transparent;
+  }
+
+  h1.hero-title .accent { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 28px 0 44px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.55s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(55,138,221,0.35);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 999px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 72px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* Marquee */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    overflow: hidden;
+    background: var(--bg2);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    width: max-content;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Work section */
+  section { padding: 100px 48px; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 56px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .work-item {
+    aspect-ratio: 1;
+    background: var(--bg3);
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+
+  .work-item:first-child { grid-column: span 2; aspect-ratio: 2/1; }
+
+  .work-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: -0.05em;
+  }
+
+  .work-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8,8,8,0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .work-item:hover .work-overlay { opacity: 1; }
+
+  .work-tag {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .work-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  /* SVG logo illustrations */
+  .logo-svg-wrap {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px;
+  }
+
+  /* Services */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--bg2);
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+
+  .service-card:hover { background: var(--bg3); }
+
+  .service-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .service-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* Process */
+  .process-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .process-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .process-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    text-align: center;
+  }
+
+  .process-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .process-desc {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(55,138,221,0.08) 0%, transparent 70%);
+  }
+
+  .cta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    max-width: 700px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+
+  .cta-title span { color: var(--accent); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 60px 24px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .work-item:first-child { grid-column: span 1; aspect-ratio: 1; }
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="#" class="nav-logo">D<span>.</span>Marcos</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Hire me</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <span class="hero-tag">Logo & Brand Identity Designer</span>
+
+  <h1 class="hero-title">
+    Logos that<br>
+    <span class="outline">make brands</span><br>
+    <span class="accent">unforgettable.</span>
+  </h1>
+
+  <p class="hero-sub">
+    Crafting visual identities for tech startups and modern businesses. Every mark is built from scratch — no templates, no shortcuts.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#work" class="btn-primary">View my work →</a>
+    <a href="#contact" class="btn-ghost">Let's collaborate</a>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <span class="stat-num">150+</span>
+      <span class="stat-label">Projects delivered</span>
+    </div>
+    <div>
+      <span class="stat-num">5.0</span>
+      <span class="stat-label">Average rating</span>
+    </div>
+    <div>
+      <span class="stat-num">48h</span>
+      <span class="stat-label">Fast delivery</span>
+    </div>
+    <div>
+      <span class="stat-num">∞</span>
+      <span class="stat-label">Revisions</span>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item"><span class="marquee-dot"></span>Logo Design</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Brand Identity</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Tech Logos</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Visual Identity</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Vector Art</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Mascot Design</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>AI & Crypto Logos</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Startup Branding</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Logo Design</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Brand Identity</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Tech Logos</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Visual Identity</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Vector Art</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Mascot Design</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>AI & Crypto Logos</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Startup Branding</span>
+  </div>
+</div>
+
+<!-- Work -->
+<section id="work">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-label">Selected Work</p>
+      <h2 class="section-title">Recent projects</h2>
+    </div>
+    <a href="#contact" class="btn-ghost" style="font-size:13px;">See all work →</a>
+  </div>
+
+  <div class="work-grid reveal">
+    <div class="work-item">
+      <div class="logo-svg-wrap">
+        <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="140" y2="120" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#378ADD"/>
+              <stop offset="1" stop-color="#a78bfa"/>
+            </linearGradient>
+          </defs>
+          <polygon points="70,8 130,42 130,78 70,112 10,78 10,42" stroke="url(#g1)" stroke-width="2" fill="none"/>
+          <polygon points="70,22 116,48 116,72 70,98 24,72 24,48" stroke="url(#g1)" stroke-width="1" fill="none" opacity="0.4"/>
+          <text x="70" y="68" font-family="sans-serif" font-weight="bold" font-size="28" fill="url(#g1)" text-anchor="middle">AI</text>
+        </svg>
+      </div>
+      <div class="work-overlay">
+        <p class="work-tag">AI Startup</p>
+        <p class="work-name">NeuralCore</p>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div class="logo-svg-wrap">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="42" stroke="#22c55e" stroke-width="2"/>
+          <path d="M28 50 Q50 20 72 50 Q50 80 28 50Z" fill="#22c55e" opacity="0.15"/>
+          <path d="M28 50 Q50 20 72 50 Q50 80 28 50Z" stroke="#22c55e" stroke-width="1.5" fill="none"/>
+          <circle cx="50" cy="50" r="8" fill="#22c55e"/>
+        </svg>
+      </div>
+      <div class="work-overlay">
+        <p class="work-tag">EcoTech</p>
+        <p class="work-name">Verdant Labs</p>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div class="logo-svg-wrap">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+          <defs>
+            <linearGradient id="g2" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f97316"/>
+              <stop offset="1" stop-color="#ef4444"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 10 L85 30 L85 70 L50 90 L15 70 L15 30Z" fill="url(#g2)" opacity="0.1"/>
+          <path d="M50 10 L85 30 L85 70 L50 90 L15 70 L15 30Z" stroke="url(#g2)" stroke-width="1.5" fill="none"/>
+          <path d="M35 42 L50 28 L65 42 L65 62 L50 72 L35 62Z" fill="url(#g2)" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="work-overlay">
+        <p class="work-tag">Crypto</p>
+        <p class="work-name">FireChain</p>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div class="logo-svg-wrap">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="38" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="50" cy="50" r="25" fill="#a78bfa" opacity="0.08"/>
+          <circle cx="50" cy="50" r="12" fill="#a78bfa" opacity="0.6"/>
+          <line x1="50" y1="12" x2="50" y2="26" stroke="#a78bfa" stroke-width="2"/>
+          <line x1="88" y1="50" x2="74" y2="50" stroke="#a78bfa" stroke-width="2"/>
+          <line x1="50" y1="88" x2="50" y2="74" stroke="#a78bfa" stroke-width="2"/>
+          <line x1="12" y1="50" x2="26" y2="50" stroke="#a78bfa" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="work-overlay">
+        <p class="work-tag">SaaS</p>
+        <p class="work-name">Orbitly</p>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div class="logo-svg-wrap">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+          <defs>
+            <linearGradient id="g3" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#06b6d4"/>
+              <stop offset="1" stop-color="#378ADD"/>
+            </linearGradient>
+          </defs>
+          <rect x="18" y="18" width="28" height="28" rx="6" fill="url(#g3)" opacity="0.7"/>
+          <rect x="54" y="18" width="28" height="28" rx="6" stroke="url(#g3)" stroke-width="1.5" fill="none"/>
+          <rect x="18" y="54" width="28" height="28" rx="6" stroke="url(#g3)" stroke-width="1.5" fill="none"/>
+          <rect x="54" y="54" width="28" height="28" rx="6" fill="url(#g3)" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="work-overlay">
+        <p class="work-tag">App</p>
+        <p class="work-name">GridFlow</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-label">What I offer</p>
+      <h2 class="section-title">Services</h2>
+    </div>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <p class="service-num">01</p>
+      <div class="service-icon">◈</div>
+      <h3 class="service-title">Logo Design</h3>
+      <p class="service-desc">Custom logos built from scratch. Wordmarks, lettermarks, symbols, emblems — tailored to your brand personality.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">02</p>
+      <div class="service-icon">◉</div>
+      <h3 class="service-title">Brand Identity</h3>
+      <p class="service-desc">Complete visual systems: logo + color palette + typography + usage guidelines. Everything in one package.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">03</p>
+      <div class="service-icon">◧</div>
+      <h3 class="service-title">Tech & AI Logos</h3>
+      <p class="service-desc">Specialized in logos for AI products, crypto projects, dev tools, and digital-first companies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-label">How it works</p>
+      <h2 class="section-title">My process</h2>
+    </div>
+  </div>
+
+  <div class="process-list">
+    <div class="process-item reveal">
+      <div class="process-num">01</div>
+      <div>
+        <h3 class="process-title">Discovery</h3>
+        <p class="process-desc">I start by understanding your brand, audience, competitors, and vision. The brief is everything.</p>
+      </div>
+    </div>
+    <div class="process-item reveal">
+      <div class="process-num">02</div>
+      <div>
+        <h3 class="process-title">Concepts</h3>
+        <p class="process-desc">3 unique directions, each with a clear rationale. No random shapes — every choice has intent.</p>
+      </div>
+    </div>
+    <div class="process-item reveal">
+      <div class="process-num">03</div>
+      <div>
+        <h3 class="process-title">Refinement</h3>
+        <p class="process-desc">We iterate on your chosen concept until it's perfect. Unlimited rounds until you love it.</p>
+      </div>
+    </div>
+    <div class="process-item reveal">
+      <div class="process-num">04</div>
+      <div>
+        <h3 class="process-title">Delivery</h3>
+        <p class="process-desc">Full file package: AI, EPS, SVG, PNG (transparent), PDF. Yours forever, commercially.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="cta-bg"></div>
+  <p class="section-label" style="position:relative;">Ready to start?</p>
+  <h2 class="cta-title" style="position:relative;">
+    Let's build your brand <span>identity.</span>
+  </h2>
+  <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; position:relative;">
+    <a href="mailto:contact@davidmarcos.com" class="btn-primary">Send me a message →</a>
+    <a href="https://www.fiverr.com" target="_blank" class="btn-ghost">Fiverr profile</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 David Marcos Tomas</span>
+  <span>Logo & Brand Identity Designer</span>
+  <span style="color: var(--accent);">Available for hire</span>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
